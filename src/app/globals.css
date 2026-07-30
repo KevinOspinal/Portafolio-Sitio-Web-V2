@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Habilita `dark:` basado en la clase .dark del <html> (no solo en prefers-color-scheme),
+   porque el tema se controla con localStorage + el script anti-flash de layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #55617a;
+  --color-accent: #4f46e5;
+  --color-accent-foreground: #ffffff;
+  --color-border: #e2e8f0;
+  --color-card: #ffffff;
+}
+
+.dark {
+  --color-background: #0a0a0f;
+  --color-foreground: #f1f5f9;
+  --color-muted: #16161f;
+  --color-muted-foreground: #9aa4b8;
+  --color-accent: #818cf8;
+  --color-accent-foreground: #0a0a0f;
+  --color-border: #27272a;
+  --color-card: #131320;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-border: var(--color-border);
+  --color-card: var(--color-card);
+  --font-sans: var(--font-inter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
