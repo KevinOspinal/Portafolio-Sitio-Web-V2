@@ -220,12 +220,9 @@ export const projects: Project[] = [
     description:
       "Este mismo sitio: un portafolio construido con arquitectura por features, contenido tipado y documentación de decisiones técnicas — la mejor forma de mostrar cómo desarrollo software, no solo qué desarrollo.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vitest"],
+    // Sólo la documentación: lo que este proyecto demuestra no es el código en
+    // sí, sino cómo se razonan y se dejan escritas las decisiones técnicas.
     links: [
-      {
-        label: "Código fuente",
-        href: "https://github.com/KevinOspinal/Portafolio-Sitio-Web-V2",
-        kind: "github",
-      },
       {
         label: "Arquitectura",
         href: "https://github.com/KevinOspinal/Portafolio-Sitio-Web-V2/blob/main/ARCHITECTURE.md",
@@ -239,7 +236,6 @@ export const projects: Project[] = [
     ],
     featured: true,
     category: "profesional",
-    hidden: true,
   },
   {
     id: "veterinaria-angular",

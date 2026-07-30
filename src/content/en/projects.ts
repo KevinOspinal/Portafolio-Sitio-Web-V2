@@ -220,12 +220,9 @@ export const projects: Project[] = [
     description:
       "This very site: a portfolio built with feature-based architecture, typed content and documented technical decisions — the best way to show how I build software, not just what I build.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vitest"],
+    // Documentation only: what this project demonstrates is not the code
+    // itself, but how technical decisions are reasoned about and written down.
     links: [
-      {
-        label: "Source code",
-        href: "https://github.com/KevinOspinal/Portafolio-Sitio-Web-V2",
-        kind: "github",
-      },
       {
         label: "Architecture",
         href: "https://github.com/KevinOspinal/Portafolio-Sitio-Web-V2/blob/main/ARCHITECTURE.md",
@@ -239,7 +236,6 @@ export const projects: Project[] = [
     ],
     featured: true,
     category: "profesional",
-    hidden: true,
   },
   {
     id: "veterinaria-angular",
