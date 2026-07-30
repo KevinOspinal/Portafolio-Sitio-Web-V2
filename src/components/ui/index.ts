@@ -3,6 +3,8 @@ export { BrandIcon } from "./BrandIcon";
 export { Button } from "./Button";
 export { Container } from "./Container";
 export { IconLink } from "./IconLink";
+export { LanguageToggle } from "./LanguageToggle";
 export { Reveal } from "./Reveal";
+export { Section } from "./Section";
 export { SectionTitle } from "./SectionTitle";
 export { ThemeToggle } from "./ThemeToggle";

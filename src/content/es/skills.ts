@@ -69,6 +69,11 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: brandIcon(siOpenjdk),
   },
+  {
+    name: "Microservicios",
+    category: "Backend",
+    icon: { kind: "generic", name: "Boxes" },
+  },
 
   // Bases de datos
   {

@@ -156,17 +156,9 @@ formato incorrecto).
   (no hay edición en caliente vía panel de administración). Aceptable
   porque el sitio no lo necesita.
 
-**Camino a i18n (ES/EN), no implementado ahora.** La estructura ya deja
-espacio para internacionalización futura sin reescritura: cada archivo de
-`content/*.ts` pasaría de exportar un array plano a exportar un objeto
-indexado por locale (`{ es: [...], en: [...] }`) o, alternativamente, a
-`content/es/*.ts` y `content/en/*.ts` con el mismo shape de tipos. El
-`layout.tsx` añadiría `generateStaticParams` sobre `[locale]` y un
-`middleware` no aplica aquí (export estático no soporta middleware en
-runtime), por lo que la detección de idioma se resolvería con rutas
-explícitas (`/en`) en vez de negociación de cabeceras. No se implementa en
-esta fase para no construir infraestructura para un requisito que hoy no
-existe (el contenido actual es solo en español).
+**Camino a i18n (ES/EN).** Ya implementado: se tomó la variante
+`content/es/*.ts` + `content/en/*.ts` con el mismo shape de tipos. Ver
+ADR-0007.
 
 ---
 
@@ -194,3 +186,48 @@ deja **desactivado/no implementado** en esta fase.
   `action="https://formspree.io/f/..."` en un `<form>` cliente, y
   documentar la nueva dependencia externa aquí mismo, actualizando este ADR
   en vez de crear uno nuevo redundante.
+
+---
+
+## ADR-0007: i18n ES/EN con rutas prerenderizadas (`/` y `/en`), no con estado de cliente
+
+**Contexto.** Parte del público objetivo son reclutadoras que no leen
+español. El requisito es poder cambiar de idioma desde el propio sitio, de
+forma inmediata. Con export estático (ADR-0001) no hay middleware ni
+negociación de cabeceras: el idioma tiene que resolverse con rutas
+explícitas o enteramente en el cliente.
+
+**Decisión.** Dos páginas prerenderizadas que comparten el mismo árbol de
+componentes: `/` en español y `/en` en inglés. El contenido se duplica por
+idioma en `content/es/*` y `content/en/*`, y `getContent(locale)` los expone
+detrás de un `Record<Locale, Content>`. Cada sección recibe `locale` como
+prop y sigue siendo Server Component. El selector del navbar son enlaces
+reales a ambas rutas, pero intercepta el click para navegar con
+`router.push(href, { scroll: false })`.
+
+El español se queda en `/` en vez de moverse a `/es`: un segmento dinámico
+`[locale]` habría sido más regular, pero rompería los enlaces al portafolio
+ya compartidos y, sin middleware, obligaría a un redirect en cliente desde
+la raíz.
+
+**Consecuencias.**
+
+- Ganamos: la versión en inglés es una URL compartible e indexable, con su
+  propio `<title>`, descripción, `hreflang` y entrada en el sitemap — cosa
+  que un toggle puramente de cliente no da. Todo el contenido sigue
+  renderizándose en servidor. `Record<Locale, Content>` hace que olvidar una
+  traducción sea un error de compilación, no un bug silencioso.
+- Ganamos también: con `scroll: false` y estructura idéntica entre idiomas,
+  cambiar de idioma deja al visitante exactamente en la misma posición de
+  lectura, ya traducida. Es lo que hace que se sienta un cambio en caliente
+  y no una navegación.
+- Perdemos: `<html lang>` no puede variar por ruta, porque con export
+  estático sólo existe un root layout y es él quien renderiza `<html>`. Se
+  ajusta en cliente con `<HtmlLang>`; los lectores de pantalla leen el DOM
+  vivo, así que el idioma anunciado es correcto, pero el HTML servido lleva
+  `lang="es"` hasta que hidrata. Es el precio de mantener el español en `/`.
+- Perdemos: el contenido está duplicado, así que una experiencia nueva hay
+  que escribirla dos veces. Se mitiga donde el contenido no es realmente
+  traducible: `content/en/skills.ts` deriva de la lista en español y sólo
+  traduce los nombres que cambian, para que añadir una tecnología no exija
+  tocar los dos idiomas.

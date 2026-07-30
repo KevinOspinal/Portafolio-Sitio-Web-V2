@@ -17,7 +17,7 @@ export interface BrandIconData {
 /** Icono genérico (lucide-react) para skills sin logo de marca (compliance, metodologías). */
 export interface GenericIconData {
   kind: "generic";
-  name: "ShieldCheck" | "ClipboardCheck" | "Users" | "GitBranch";
+  name: "ShieldCheck" | "ClipboardCheck" | "Users" | "GitBranch" | "Boxes";
 }
 
 export type SkillIcon = BrandIconData | GenericIconData;

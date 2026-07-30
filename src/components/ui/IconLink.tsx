@@ -18,7 +18,7 @@ export function IconLink({ href, label, children, className }: IconLinkProps) {
       aria-label={label}
       title={label}
       className={cn(
-        "border-border text-muted-foreground hover:border-accent hover:text-accent inline-flex size-10 items-center justify-center rounded-full border transition-colors",
+        "border-border text-muted-foreground hover:border-accent hover:text-accent hover:bg-accent-soft inline-flex size-10 items-center justify-center rounded-full border transition-all duration-200 hover:-translate-y-0.5",
         className,
       )}
       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}

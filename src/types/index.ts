@@ -1,5 +1,7 @@
 export type { EducationItem, EducationType } from "./education";
 export type { ExperienceItem } from "./experience";
+export { DEFAULT_LOCALE, LOCALES } from "./locale";
+export type { Locale, UiStrings } from "./locale";
 export type { NavLink } from "./nav";
 export type {
   Project,

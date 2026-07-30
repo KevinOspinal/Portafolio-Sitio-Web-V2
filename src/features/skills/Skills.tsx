@@ -1,6 +1,6 @@
-import { Container, Reveal, SectionTitle } from "@/components/ui";
-import { skills } from "@/content";
-import type { Skill, SkillCategory } from "@/types";
+import { Reveal, Section, SectionTitle } from "@/components/ui";
+import { getContent } from "@/content";
+import type { Locale, Skill, SkillCategory } from "@/types";
 
 import { SkillGroup } from "./SkillGroup";
 
@@ -20,23 +20,33 @@ function groupByCategory(items: Skill[]): [SkillCategory, Skill[]][] {
   ]).filter(([, categorySkills]) => categorySkills.length > 0);
 }
 
-export function Skills() {
+interface SkillsProps {
+  locale: Locale;
+}
+
+export function Skills({ locale }: SkillsProps) {
+  const { skills, ui } = getContent(locale);
   const groups = groupByCategory(skills);
 
   return (
-    <section id="skills" className="border-border border-b py-20 sm:py-28">
-      <Container>
-        <Reveal>
-          <SectionTitle eyebrow="Skills" title="Tecnologías y herramientas" />
-        </Reveal>
-        <div className="mt-12 grid gap-10 sm:grid-cols-2">
-          {groups.map(([category, categorySkills], index) => (
-            <Reveal key={category} delay={Math.min(index, 4) * 0.08}>
-              <SkillGroup category={category} skills={categorySkills} />
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <Section id="skills">
+      <Reveal>
+        <SectionTitle
+          index={4}
+          eyebrow={ui.skills.eyebrow}
+          title={ui.skills.title}
+        />
+      </Reveal>
+      <div className="mt-14 grid gap-10 sm:grid-cols-2">
+        {groups.map(([category, categorySkills], index) => (
+          <Reveal key={category} delay={Math.min(index, 4) * 0.08} y={20}>
+            <SkillGroup
+              label={ui.skills.categories[category]}
+              skills={categorySkills}
+            />
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   );
 }

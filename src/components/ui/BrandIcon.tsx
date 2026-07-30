@@ -1,4 +1,10 @@
-import { ClipboardCheck, GitBranch, ShieldCheck, Users } from "lucide-react";
+import {
+  Boxes,
+  ClipboardCheck,
+  GitBranch,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 import type { SkillIcon } from "@/types";
 
@@ -7,6 +13,7 @@ const genericIcons = {
   ClipboardCheck,
   Users,
   GitBranch,
+  Boxes,
 } as const;
 
 interface BrandIconProps {

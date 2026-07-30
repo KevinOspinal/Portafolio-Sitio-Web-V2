@@ -1,23 +1,45 @@
-import { About } from "@/features/about";
-import { Contact } from "@/features/contact";
-import { Education } from "@/features/education";
-import { Experience } from "@/features/experience";
-import { Hero } from "@/features/hero";
-import { Projects } from "@/features/projects";
-import { Skills } from "@/features/skills";
-import { Testimonials } from "@/features/testimonials";
+import type { Metadata } from "next";
 
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Education />
-      <Testimonials />
-      <Contact />
-    </>
-  );
+import { getContent } from "@/content";
+import { Home } from "@/features/home";
+
+const { profile } = getContent("es");
+const title = `${profile.name} — Full Stack Developer`;
+
+export const metadata: Metadata = {
+  title,
+  description: profile.tagline,
+  keywords: [
+    "Full Stack Developer",
+    "Vue",
+    "Nuxt",
+    "React",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Microservicios",
+    "Kevin Acevedo",
+  ],
+  authors: [{ name: profile.name }],
+  alternates: {
+    canonical: "/",
+    languages: { es: "/", en: "/en" },
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    url: "/",
+    title,
+    description: profile.tagline,
+    siteName: profile.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.tagline,
+  },
+};
+
+export default function Page() {
+  return <Home locale="es" />;
 }

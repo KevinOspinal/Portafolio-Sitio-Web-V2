@@ -11,10 +11,12 @@ export const experience: ExperienceItem[] = [
     summary:
       "Lidero el desarrollo e integración de soluciones tecnológicas que optimizan procesos industriales críticos, combinando frontend moderno con sistemas backend seguros y escalables.",
     highlights: [
-      "Frontend con Vue.js, React y Next.js; backend con Python (Flask), Java (Spring Boot) y Node.js.",
-      "Dashboards industriales de trazabilidad de desperdicio en producción (Nuxt + Vuetify), integrados con sistemas MES/SGP.",
-      "APIs seguras integradas con MySQL y PostgreSQL, manteniendo integridad de datos y trazabilidad de procesos.",
+      "Frontend con Vue.js, React y Next.js; backend con Python (Flask), Java 7 y Node.js.",
+      "Dashboards industriales de trazabilidad de desperdicio en producción (Nuxt + Vuetify), integrados con el ERP corporativo y con los sistemas MES de planta.",
+      "Desarrollo de sistemas de control de piso (MES) para procesos de manufactura: captura de producción en planta, trazabilidad de lotes y sincronización con el ERP.",
+      "Diseño e implementación de microservicios: APIs seguras sobre MySQL y PostgreSQL, con integridad de datos y trazabilidad de procesos de extremo a extremo.",
       "Administración de servidores, despliegues en AWS y Docker, y monitoreo de disponibilidad del sistema.",
+      "Mesa de ayuda y soporte TI: atención y diagnóstico de incidencias para usuarios de planta y áreas administrativas.",
       "Colaboración multidisciplinaria promoviendo buenas prácticas de Git y documentación técnica.",
     ],
     stack: [
@@ -23,7 +25,8 @@ export const experience: ExperienceItem[] = [
       "Next.js",
       "Node.js",
       "Python (Flask)",
-      "Java (Spring Boot)",
+      "Java 7",
+      "Microservicios",
       "MySQL",
       "PostgreSQL",
       "AWS",
@@ -84,12 +87,17 @@ export const experience: ExperienceItem[] = [
     startDate: "2022-06",
     endDate: "2022-09",
     summary:
-      "Responsable de crear interfaces atractivas y garantizar una experiencia de usuario óptima para una aplicación de gestión veterinaria.",
+      "Responsable de crear interfaces atractivas y garantizar una experiencia de usuario óptima para una aplicación de gestión veterinaria. Trabajé con el equipo en el diseño e implementación de funcionalidades que mejoraron la accesibilidad y la usabilidad, incluidos servicios específicos para la gestión eficiente de una clínica veterinaria.",
     highlights: [
-      "Diseño de interfaces intuitivas y accesibles, enfocadas en la gestión eficiente de una clínica veterinaria.",
-      "Integración con APIs de backend y optimización de rendimiento y tiempos de carga.",
+      "Análisis de requerimientos de usuario para diseñar interfaces intuitivas y visualmente atractivas.",
+      "Desarrollo de componentes frontend con frameworks y tecnologías modernas.",
+      "Aplicación de estándares de accesibilidad para que la aplicación fuera usable por cualquier persona.",
+      "Colaboración con el equipo de backend para integrar APIs y ampliar la funcionalidad.",
+      "Pruebas y depuración del código para garantizar una experiencia sin fricciones.",
+      "Optimización del rendimiento: menores tiempos de carga y mejor capacidad de respuesta.",
+      "Evaluación del feedback de usuarios para mejorar funcionalidades y rendimiento de forma continua.",
     ],
-    stack: ["React", "MySQL"],
+    stack: ["HTML5", "CSS3", "JavaScript", "React", "MySQL", "Diseño UX"],
   },
   {
     id: "unicatolica-frontend",
@@ -99,11 +107,16 @@ export const experience: ExperienceItem[] = [
     startDate: "2022-03",
     endDate: "2022-05",
     summary:
-      "Contribuí al desarrollo de proyectos internos de la universidad, enfocado en mejorar la experiencia de usuario de las aplicaciones.",
+      "Contribuí al éxito de varios proyectos internos de la universidad. Mi responsabilidad principal fue crear interfaces intuitivas y atractivas para mejorar la experiencia de usuario en las aplicaciones desarrolladas.",
     highlights: [
-      "Diseño de interfaces intuitivas aplicando principios de usabilidad y accesibilidad.",
-      "Colaboración con equipos multidisciplinarios para integrar frontend y backend.",
+      "Análisis de los requerimientos de cada proyecto para responder de forma efectiva a las necesidades de los usuarios.",
+      "Diseño y desarrollo de interfaces de usuario con tecnologías web modernas.",
+      "Aplicación de principios de diseño para mejorar el atractivo visual y la usabilidad de las aplicaciones.",
+      "Colaboración con equipos multidisciplinarios para integrar el frontend con los sistemas de backend.",
+      "Pruebas y depuración de las aplicaciones para asegurar rendimiento óptimo y satisfacción del usuario.",
+      "Optimización de la interfaz para adaptarse y ser accesible en distintos dispositivos.",
+      "Evaluación del feedback de usuarios para introducir mejoras continuas.",
     ],
-    stack: ["HTML5", "CSS3"],
+    stack: ["HTML5", "CSS3", "JavaScript", "MySQL", "Diseño UX"],
   },
 ];

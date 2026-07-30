@@ -1,23 +1,19 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { Badge, Reveal } from "@/components/ui";
-import type { EducationItem } from "@/types";
-
-const TYPE_LABEL: Record<EducationItem["type"], string> = {
-  titulo: "Título",
-  diplomado: "Diplomado",
-  certificacion: "Certificación",
-};
+import { cn } from "@/lib/cn";
+import type { EducationItem, UiStrings } from "@/types";
 
 interface EducationGridProps {
   items: EducationItem[];
+  strings: UiStrings["education"];
 }
 
-export function EducationGrid({ items }: EducationGridProps) {
+export function EducationGrid({ items, strings }: EducationGridProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const openItem = items.find((item) => item.id === openId) ?? null;
 
@@ -39,26 +35,41 @@ export function EducationGrid({ items }: EducationGridProps) {
           <li key={item.id}>
             <Reveal
               delay={Math.min(index, 5) * 0.06}
-              className="border-border bg-card flex h-full flex-col overflow-hidden rounded-2xl border"
+              className="group border-border bg-card hover:border-border-strong flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1"
             >
               {item.image ? (
                 <button
                   type="button"
                   onClick={() => setOpenId(item.id)}
                   className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden"
-                  aria-label={`Ampliar certificado: ${item.title}`}
+                  aria-label={`${strings.zoomLabel}: ${item.title}`}
                 >
                   <Image
                     src={item.image.src}
                     alt={item.image.alt}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
+                  {/* Afordancia de zoom: sin esto no hay nada que indique que la
+                      imagen se puede ampliar. */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  >
+                    <ZoomIn className="size-7 text-white" />
+                  </span>
                 </button>
               ) : null}
-              <div className="flex flex-1 flex-col gap-2 p-5">
-                <Badge className="w-fit">{TYPE_LABEL[item.type]}</Badge>
+              {/* Sin imagen, el contenido se centra en la altura de la fila:
+                  si no, queda pegado arriba con un hueco muerto debajo. */}
+              <div
+                className={cn(
+                  "flex flex-1 flex-col gap-2 p-5",
+                  item.image ? "justify-start" : "justify-center",
+                )}
+              >
+                <Badge className="w-fit">{strings.types[item.type]}</Badge>
                 <h3 className="text-foreground text-base font-semibold">
                   {item.title}
                 </h3>
@@ -66,7 +77,9 @@ export function EducationGrid({ items }: EducationGridProps) {
                   {item.institution}
                 </p>
                 {item.period ? (
-                  <p className="text-muted-foreground text-xs">{item.period}</p>
+                  <p className="text-muted-foreground mt-1 font-mono text-xs">
+                    {item.period}
+                  </p>
                 ) : null}
               </div>
             </Reveal>
@@ -85,7 +98,7 @@ export function EducationGrid({ items }: EducationGridProps) {
           <button
             type="button"
             onClick={() => setOpenId(null)}
-            aria-label="Cerrar"
+            aria-label={strings.close}
             className="absolute top-6 right-6 inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
           >
             <X className="size-5" aria-hidden="true" />

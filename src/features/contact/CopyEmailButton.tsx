@@ -7,9 +7,15 @@ import { Button } from "@/components/ui";
 
 interface CopyEmailButtonProps {
   email: string;
+  copyLabel: string;
+  copiedLabel: string;
 }
 
-export function CopyEmailButton({ email }: CopyEmailButtonProps) {
+export function CopyEmailButton({
+  email,
+  copyLabel,
+  copiedLabel,
+}: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -31,7 +37,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
       ) : (
         <Copy className="size-4" aria-hidden="true" />
       )}
-      {copied ? "¡Copiado!" : "Copiar correo"}
+      {copied ? copiedLabel : copyLabel}
     </Button>
   );
 }

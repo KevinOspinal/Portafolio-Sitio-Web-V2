@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 
-import { Footer, Navbar } from "@/components/layout";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { profile } from "@/content";
 import { siteConfig } from "@/lib";
+import { DEFAULT_LOCALE } from "@/types";
 
 import "./globals.css";
 
@@ -15,39 +14,18 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = `${profile.name} — Full Stack Developer`;
+// Monoespaciada de acento: eyebrows, numeración de secciones, metadatos y stack.
+// Es la que le da el registro "de developer" al sitio sin recurrir a efectos.
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
 
+// El título y la descripción concretos los define cada página, porque dependen
+// del idioma de la ruta; aquí sólo queda lo que es común a todo el sitio.
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: title,
-    template: `%s — ${profile.name}`,
-  },
-  description: profile.tagline,
-  keywords: [
-    "Full Stack Developer",
-    "Vue",
-    "Nuxt",
-    "React",
-    "Next.js",
-    "Node.js",
-    "PostgreSQL",
-    "Kevin Acevedo",
-  ],
-  authors: [{ name: profile.name, url: siteConfig.url }],
-  openGraph: {
-    type: "website",
-    locale: "es_CO",
-    url: siteConfig.url,
-    title,
-    description: profile.tagline,
-    siteName: profile.name,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: profile.tagline,
-  },
 };
 
 // Se ejecuta antes del primer paint para evitar el flash de tema incorrecto
@@ -73,9 +51,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // `lang` arranca en el idioma por defecto y cada página lo ajusta con
+    // <HtmlLang>: con output: "export" sólo existe un root layout.
     <html
-      lang="es"
-      className={`${inter.variable} antialiased`}
+      lang={DEFAULT_LOCALE}
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground flex min-h-screen flex-col">
@@ -87,11 +67,7 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
-        <MotionProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </MotionProvider>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

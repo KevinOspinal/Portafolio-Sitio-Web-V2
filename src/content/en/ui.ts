@@ -1,0 +1,81 @@
+import type { UiStrings } from "@/types";
+
+export const ui: UiStrings = {
+  localeName: "English",
+  htmlLang: "en",
+  nav: {
+    label: "Main navigation",
+    mobileLabel: "Mobile navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    toggleTheme: "Toggle theme",
+    languageLabel: "Change language",
+  },
+  hero: {
+    viewProjects: "View projects",
+    downloadCv: "Download CV",
+    statYears: "years of experience",
+    statCompanies: "companies",
+    statTechnologies: "technologies",
+  },
+  about: {
+    eyebrow: "About me",
+    title: "Get to know me",
+  },
+  experience: {
+    eyebrow: "Experience",
+    title: "Professional background",
+    current: "current",
+  },
+  projects: {
+    eyebrow: "Projects",
+    title: "Featured projects",
+    description:
+      "A sample of my current professional work, including this very portfolio.",
+    academicTitle: "Academic projects",
+    schemaTag: "schematic",
+  },
+  skills: {
+    eyebrow: "Skills",
+    title: "Technologies and tools",
+    categories: {
+      Frontend: "Frontend",
+      Backend: "Backend",
+      "Bases de datos": "Databases",
+      DevOps: "DevOps",
+      "Validación & Compliance": "Validation & Compliance",
+      Metodologías: "Methodologies",
+    },
+  },
+  education: {
+    eyebrow: "Education",
+    title: "Degrees and certifications",
+    types: {
+      titulo: "Degree",
+      diplomado: "Diploma",
+      certificacion: "Certification",
+    },
+    zoomLabel: "Enlarge certificate",
+    close: "Close",
+  },
+  testimonials: {
+    eyebrow: "Testimonials",
+    title: "What people say about my work",
+    description:
+      "Recommendations from teammates and colleagues I've worked with.",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's talk",
+    description:
+      "Have a project in mind or an opportunity to discuss? Drop me a line.",
+    sendEmail: "Send email",
+    copyEmail: "Copy email",
+    copied: "Copied!",
+  },
+  footer: {
+    tagline:
+      "Learning and building every day. Let's talk about your next project.",
+    rights: "All rights reserved.",
+  },
+};

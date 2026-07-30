@@ -21,4 +21,9 @@ export interface Project {
   links: ProjectLink[];
   featured: boolean;
   category: ProjectCategory;
+  /**
+   * Oculta el proyecto del sitio sin borrarlo del contenido. Pensado para
+   * retirar algo temporalmente: se vuelve a publicar quitando esta línea.
+   */
+  hidden?: boolean;
 }

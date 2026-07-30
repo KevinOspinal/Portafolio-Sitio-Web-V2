@@ -32,7 +32,7 @@ const items: ExperienceItem[] = [
 
 describe("Timeline", () => {
   it("renders one entry per experience item", () => {
-    render(<Timeline items={items} />);
+    render(<Timeline items={items} locale="es" currentLabel="actual" />);
 
     expect(
       screen.getByText("Full Stack Developer · Empresa Uno"),
@@ -43,14 +43,14 @@ describe("Timeline", () => {
   });
 
   it("formats the date range, using Presente for an ongoing role", () => {
-    render(<Timeline items={items} />);
+    render(<Timeline items={items} locale="es" currentLabel="actual" />);
 
     expect(screen.getByText("ene 2024 — jun 2024")).toBeInTheDocument();
     expect(screen.getByText("ene 2023 — Presente")).toBeInTheDocument();
   });
 
   it("only renders highlights and stack badges when present", () => {
-    render(<Timeline items={items} />);
+    render(<Timeline items={items} locale="es" currentLabel="actual" />);
 
     expect(screen.getByText("Logro uno")).toBeInTheDocument();
     expect(screen.getByText("Node.js")).toBeInTheDocument();

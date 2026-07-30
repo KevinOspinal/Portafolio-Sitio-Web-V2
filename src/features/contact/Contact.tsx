@@ -4,69 +4,85 @@ import { siGithub } from "simple-icons";
 import {
   BrandIcon,
   Button,
-  Container,
   IconLink,
   Reveal,
+  Section,
   SectionTitle,
 } from "@/components/ui";
 import { LinkedInIcon } from "@/components/ui/icons/LinkedInIcon";
-import { profile } from "@/content";
+import { getContent } from "@/content";
+import type { Locale } from "@/types";
 
 import { CopyEmailButton } from "./CopyEmailButton";
 
-export function Contact() {
+interface ContactProps {
+  locale: Locale;
+}
+
+export function Contact({ locale }: ContactProps) {
+  const { profile, ui } = getContent(locale);
   const github = profile.socialLinks.find((link) => link.platform === "github");
   const linkedin = profile.socialLinks.find(
     (link) => link.platform === "linkedin",
   );
 
   return (
-    <section id="contacto" className="py-20 sm:py-28">
-      <Container className="text-center">
-        <Reveal>
-          <SectionTitle
-            align="center"
-            eyebrow="Contacto"
-            title="Hablemos"
-            description="¿Tienes un proyecto en mente o una oportunidad para conversar? Escríbeme."
-          />
-        </Reveal>
+    <Section id="contacto" grid divider={false} className="text-center">
+      <Reveal>
+        <SectionTitle
+          index={7}
+          align="center"
+          eyebrow={ui.contact.eyebrow}
+          title={ui.contact.title}
+          description={ui.contact.description}
+        />
+      </Reveal>
 
-        <Reveal
-          delay={0.1}
-          className="mt-8 flex flex-wrap items-center justify-center gap-4"
-        >
-          <Button href={`mailto:${profile.email}`}>
-            <Mail className="size-4" aria-hidden="true" />
-            Enviar correo
-          </Button>
-          <CopyEmailButton email={profile.email} />
-        </Reveal>
+      <Reveal
+        delay={0.1}
+        className="mt-10 flex flex-wrap items-center justify-center gap-3"
+      >
+        <Button href={`mailto:${profile.email}`}>
+          <Mail className="size-4" aria-hidden="true" />
+          {ui.contact.sendEmail}
+        </Button>
+        <CopyEmailButton
+          email={profile.email}
+          copyLabel={ui.contact.copyEmail}
+          copiedLabel={ui.contact.copied}
+        />
+      </Reveal>
 
-        <Reveal
-          delay={0.2}
-          className="mt-8 flex items-center justify-center gap-3"
-        >
-          {github ? (
-            <IconLink href={github.href} label={github.label}>
-              <BrandIcon
-                icon={{
-                  kind: "brand",
-                  title: siGithub.title,
-                  hex: siGithub.hex,
-                  path: siGithub.path,
-                }}
-                className="size-5"
-              />
-            </IconLink>
-          ) : null}
-          {linkedin ? (
-            <IconLink href={linkedin.href} label={linkedin.label}>
-              <LinkedInIcon className="size-5" />
-            </IconLink>
-          ) : null}
-        </Reveal>
-      </Container>
-    </section>
+      <Reveal
+        delay={0.18}
+        className="text-muted-foreground mt-6 font-mono text-sm"
+      >
+        {profile.email}
+      </Reveal>
+
+      <Reveal
+        delay={0.26}
+        className="mt-8 flex items-center justify-center gap-3"
+      >
+        {github ? (
+          <IconLink href={github.href} label={github.label}>
+            <BrandIcon
+              icon={{
+                kind: "brand",
+                title: siGithub.title,
+                hex: siGithub.hex,
+                path: siGithub.path,
+              }}
+              className="size-5"
+            />
+          </IconLink>
+        ) : null}
+        {linkedin ? (
+          <IconLink href={linkedin.href} label={linkedin.label}>
+            <LinkedInIcon className="size-5" />
+          </IconLink>
+        ) : null}
+      </Reveal>
+    </Section>
   );
 }

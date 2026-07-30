@@ -1,6 +1,11 @@
 import { ImageResponse } from "next/og";
 
-import { profile } from "@/content";
+import { getContent } from "@/content";
+import { DEFAULT_LOCALE } from "@/types";
+
+// La imagen OG es la del idioma por defecto: el nombre y el rol son idénticos
+// en ambos idiomas y sólo cambiaría el tagline.
+const { profile } = getContent(DEFAULT_LOCALE);
 
 export const dynamic = "force-static";
 export const alt = `${profile.name} — ${profile.role}`;

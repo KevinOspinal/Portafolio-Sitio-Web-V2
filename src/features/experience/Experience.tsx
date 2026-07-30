@@ -1,19 +1,32 @@
-import { Container, Reveal, SectionTitle } from "@/components/ui";
-import { experience } from "@/content";
+import { Reveal, Section, SectionTitle } from "@/components/ui";
+import { getContent } from "@/content";
+import type { Locale } from "@/types";
 
 import { Timeline } from "./Timeline";
 
-export function Experience() {
+interface ExperienceProps {
+  locale: Locale;
+}
+
+export function Experience({ locale }: ExperienceProps) {
+  const { experience, ui } = getContent(locale);
+
   return (
-    <section id="experiencia" className="border-border border-b py-20 sm:py-28">
-      <Container>
-        <Reveal>
-          <SectionTitle eyebrow="Experiencia" title="Trayectoria profesional" />
-        </Reveal>
-        <Reveal delay={0.1} className="mt-12">
-          <Timeline items={experience} />
-        </Reveal>
-      </Container>
-    </section>
+    <Section id="experiencia">
+      <Reveal>
+        <SectionTitle
+          index={2}
+          eyebrow={ui.experience.eyebrow}
+          title={ui.experience.title}
+        />
+      </Reveal>
+      <Reveal delay={0.1} className="mt-14">
+        <Timeline
+          items={experience}
+          locale={locale}
+          currentLabel={ui.experience.current}
+        />
+      </Reveal>
+    </Section>
   );
 }

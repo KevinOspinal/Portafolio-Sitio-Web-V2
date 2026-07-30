@@ -1,27 +1,39 @@
-import { Container, Reveal, SectionTitle } from "@/components/ui";
-import { testimonials } from "@/content";
+import { Reveal, Section, SectionTitle } from "@/components/ui";
+import { getContent } from "@/content";
+import type { Locale } from "@/types";
 
 import { TestimonialCard } from "./TestimonialCard";
 
-export function Testimonials() {
+interface TestimonialsProps {
+  locale: Locale;
+}
+
+export function Testimonials({ locale }: TestimonialsProps) {
+  const { testimonials, ui } = getContent(locale);
+
   return (
-    <section id="testimonios" className="border-border border-b py-20 sm:py-28">
-      <Container>
-        <Reveal>
-          <SectionTitle
-            eyebrow="Testimonios"
-            title="Lo que dicen de mi trabajo"
-            description="Recomendaciones de compañeros y colegas con los que he trabajado."
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((testimonial, index) => (
-            <Reveal key={testimonial.id} delay={Math.min(index, 4) * 0.08}>
-              <TestimonialCard testimonial={testimonial} />
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <Section id="testimonios" size="wide">
+      <Reveal>
+        <SectionTitle
+          index={6}
+          eyebrow={ui.testimonials.eyebrow}
+          title={ui.testimonials.title}
+          description={ui.testimonials.description}
+        />
+      </Reveal>
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {testimonials.map((testimonial, index) => (
+          <Reveal
+            key={testimonial.id}
+            delay={Math.min(index, 4) * 0.08}
+            y={24}
+            scale={0.98}
+            className="h-full"
+          >
+            <TestimonialCard testimonial={testimonial} />
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   );
 }
