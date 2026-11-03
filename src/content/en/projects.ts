@@ -66,6 +66,49 @@ export const projects: Project[] = [
     category: "profesional",
   },
   {
+    id: "zenda",
+    title: "Zenda",
+    description:
+      "Multi-tenant SaaS for restaurants and cafés in Colombia that covers the entire sales cycle: tables, orders, real-time kitchen tickets, a cash register with cash count and mixed payments, deliveries with courier settlement, and reports for the owner, with six roles and role-based permissions. Express 5 backend with Prisma over PostgreSQL, isolating each business with Row-Level Security; JWT sessions with rotating refresh tokens, Zod validation and money handled as exact decimals. Mobile-first Nuxt 4 frontend built with Nuxt UI and kept in sync over Socket.IO. More than 580 automated tests and a pilot deployed on Seenode.",
+    role: "Full Stack Developer",
+    stack: [
+      "Nuxt 4",
+      "Vue 3",
+      "JavaScript",
+      "Nuxt UI",
+      "Tailwind CSS 4",
+      "Pinia",
+      "Socket.IO",
+      "Node.js",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Zod",
+      "JWT",
+      "Vitest",
+      "Docker",
+    ],
+    image: {
+      src: "/images/projects/zenda.jpg",
+      alt: "Zenda sign-in screen, with the brand panel summarizing tables, kitchen, cash register and deliveries, and the business sign-in form",
+    },
+    links: [
+      {
+        label: "Source code",
+        href: "https://github.com/KevinOspinal/Zenda",
+        kind: "github",
+      },
+      {
+        label: "Demo",
+        href: "https://zenda-2.seenode.app",
+        kind: "demo",
+      },
+    ],
+    featured: true,
+    category: "profesional",
+  },
+  {
     id: "billetera",
     title: "Lúmina Finance",
     description:
