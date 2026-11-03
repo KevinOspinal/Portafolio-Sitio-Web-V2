@@ -14,10 +14,19 @@ export interface BrandIconData {
   path: string;
 }
 
-/** Icono genérico (lucide-react) para skills sin logo de marca (compliance, metodologías). */
+/**
+ * Icono genérico (lucide-react) para skills sin logo de marca: compliance,
+ * metodologías y marcas que simple-icons retiró (AWS).
+ */
 export interface GenericIconData {
   kind: "generic";
-  name: "ShieldCheck" | "ClipboardCheck" | "Users" | "GitBranch" | "Boxes";
+  name:
+    | "ShieldCheck"
+    | "ClipboardCheck"
+    | "Users"
+    | "GitBranch"
+    | "Boxes"
+    | "Cloud";
 }
 
 export type SkillIcon = BrandIconData | GenericIconData;

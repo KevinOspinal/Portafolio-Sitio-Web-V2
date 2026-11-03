@@ -1,6 +1,7 @@
 import {
   Boxes,
   ClipboardCheck,
+  Cloud,
   GitBranch,
   ShieldCheck,
   Users,
@@ -14,6 +15,7 @@ const genericIcons = {
   Users,
   GitBranch,
   Boxes,
+  Cloud,
 } as const;
 
 interface BrandIconProps {

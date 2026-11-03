@@ -1,24 +1,44 @@
 import {
+  siBootstrap,
+  siChartdotjs,
   siCss,
   siDocker,
   siFigma,
+  siFramer,
   siGit,
   siGithub,
+  siGsap,
   siHtml5,
   siJavascript,
+  siJsonwebtokens,
   siLinux,
+  siMariadb,
   siMysql,
   siNextdotjs,
+  siNginx,
   siNodedotjs,
   siNuxt,
   siOpenjdk,
+  siPandas,
+  siPinia,
   siPostgresql,
+  siPrisma,
   siPython,
   siReact,
+  siReacthookform,
   siReactquery,
+  siReactrouter,
+  siRedis,
+  siSocketdotio,
+  siSqlalchemy,
+  siSupabase,
   siTailwindcss,
   siTypescript,
+  siVite,
+  siVitest,
   siVuedotjs,
+  siVuetify,
+  siZod,
 } from "simple-icons";
 
 import type { BrandIconData, Skill } from "@/types";
@@ -41,6 +61,10 @@ export const skills: Skill[] = [
   { name: "TypeScript", category: "Frontend", icon: brandIcon(siTypescript) },
   { name: "Vue.js", category: "Frontend", icon: brandIcon(siVuedotjs) },
   { name: "Nuxt", category: "Frontend", icon: brandIcon(siNuxt) },
+  { name: "Pinia", category: "Frontend", icon: brandIcon(siPinia) },
+  { name: "Vuetify", category: "Frontend", icon: brandIcon(siVuetify) },
+  // Nuxt UI no tiene logo propio en simple-icons: usa el de Nuxt.
+  { name: "Nuxt UI", category: "Frontend", icon: brandIcon(siNuxt) },
   { name: "React", category: "Frontend", icon: brandIcon(siReact) },
   { name: "Next.js", category: "Frontend", icon: brandIcon(siNextdotjs) },
   {
@@ -48,6 +72,17 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: brandIcon(siReactquery),
   },
+  {
+    name: "React Router",
+    category: "Frontend",
+    icon: brandIcon(siReactrouter),
+  },
+  {
+    name: "React Hook Form",
+    category: "Frontend",
+    icon: brandIcon(siReacthookform),
+  },
+  { name: "Vite", category: "Frontend", icon: brandIcon(siVite) },
   { name: "HTML5", category: "Frontend", icon: brandIcon(siHtml5) },
   { name: "CSS3", category: "Frontend", icon: brandIcon(siCss) },
   {
@@ -55,6 +90,11 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: brandIcon(siTailwindcss),
   },
+  { name: "Bootstrap", category: "Frontend", icon: brandIcon(siBootstrap) },
+  { name: "Chart.js", category: "Frontend", icon: brandIcon(siChartdotjs) },
+  // Framer Motion no tiene logo propio en simple-icons: usa el de Framer, su creador.
+  { name: "Framer Motion", category: "Frontend", icon: brandIcon(siFramer) },
+  { name: "GSAP", category: "Frontend", icon: brandIcon(siGsap) },
   { name: "Figma", category: "Frontend", icon: brandIcon(siFigma) },
 
   // Backend
@@ -69,6 +109,12 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: brandIcon(siOpenjdk),
   },
+  { name: "Socket.IO", category: "Backend", icon: brandIcon(siSocketdotio) },
+  { name: "Prisma", category: "Backend", icon: brandIcon(siPrisma) },
+  { name: "SQLAlchemy", category: "Backend", icon: brandIcon(siSqlalchemy) },
+  { name: "pandas", category: "Backend", icon: brandIcon(siPandas) },
+  { name: "Zod", category: "Backend", icon: brandIcon(siZod) },
+  { name: "JWT", category: "Backend", icon: brandIcon(siJsonwebtokens) },
   {
     name: "Microservicios",
     category: "Backend",
@@ -82,12 +128,23 @@ export const skills: Skill[] = [
     icon: brandIcon(siPostgresql),
   },
   { name: "MySQL", category: "Bases de datos", icon: brandIcon(siMysql) },
+  { name: "MariaDB", category: "Bases de datos", icon: brandIcon(siMariadb) },
+  { name: "Redis", category: "Bases de datos", icon: brandIcon(siRedis) },
+  {
+    name: "Supabase",
+    category: "Bases de datos",
+    icon: brandIcon(siSupabase),
+  },
 
   // DevOps
   { name: "Docker", category: "DevOps", icon: brandIcon(siDocker) },
   { name: "Git", category: "DevOps", icon: brandIcon(siGit) },
   { name: "GitHub", category: "DevOps", icon: brandIcon(siGithub) },
   { name: "Linux", category: "DevOps", icon: brandIcon(siLinux) },
+  { name: "Nginx", category: "DevOps", icon: brandIcon(siNginx) },
+  // simple-icons retiró el logo de AWS por temas de marca: se usa uno genérico.
+  { name: "AWS", category: "DevOps", icon: { kind: "generic", name: "Cloud" } },
+  { name: "Vitest", category: "DevOps", icon: brandIcon(siVitest) },
 
   // Validación & Compliance
   {
