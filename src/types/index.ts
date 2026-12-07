@@ -6,8 +6,10 @@ export type { NavLink } from "./nav";
 export type {
   Project,
   ProjectCategory,
+  ProjectImage,
   ProjectLink,
   ProjectLinkKind,
+  ProjectScreenshot,
 } from "./project";
 export type { Profile, SocialLink, SocialPlatform } from "./profile";
 export type {

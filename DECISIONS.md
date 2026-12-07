@@ -231,3 +231,44 @@ la raíz.
   traducible: `content/en/skills.ts` deriva de la lista en español y sólo
   traduce los nombres que cambian, para que añadir una tecnología no exija
   tocar los dos idiomas.
+
+---
+
+## ADR-0008: Carrusel de capturas con `scroll-snap` nativo y `<dialog>`, sin librería
+
+**Contexto.** Zenda y SuperZenda son productos con muchas pantallas, y una
+sola portada no los representa: el valor está en recorrer el flujo (mesa,
+cocina, caja, reportes). Hacía falta mostrar varias capturas por tarjeta,
+cada una con su rótulo, ampliables a tamaño completo y cómodas de deslizar
+en el celular. Las librerías de carrusel (Embla, Swiper) resuelven esto, pero
+suman JavaScript y una API propia para algo que el navegador ya sabe hacer.
+
+**Decisión.** Un componente cliente, `features/projects/ProjectCarousel`,
+montado sobre un contenedor con `overflow-x: auto` y
+`scroll-snap-type: x mandatory`. El deslizamiento táctil, la inercia, el
+trackpad y el "imán" a cada captura los hace el navegador; el componente
+solo deriva el índice visible de `scrollLeft` y mueve el scroll desde las
+flechas, los puntos y el teclado. La vista ampliada es un `<dialog>` nativo
+con `showModal()`. Las capturas se declaran en `content/*/projects.ts` como
+`screenshots` (con `alt` descriptivo y `caption` visible) y tienen prioridad
+sobre `image`.
+
+**Consecuencias.**
+
+- Ganamos: cero dependencias nuevas; el gesto se siente nativo en cada
+  plataforma porque _es_ el nativo. El `<dialog>` trae gratis el foco
+  atrapado, el cierre con Escape, la capa superior (no le afectan el
+  `overflow` ni los `transform` de la tarjeta) y la devolución del foco al
+  cerrar.
+- Perdemos: el `loading="lazy"` del navegador no sirve dentro de un scroll
+  horizontal — una captura recortada por el contenedor no "entra" al
+  viewport hasta que se desliza hasta ella, y aparecería en blanco a mitad
+  del gesto. Se resuelve a mano: solo se renderiza la portada hasta que la
+  tarjeta se acerca, y después la captura visible y sus vecinas. Es lógica
+  propia que una librería ya traería.
+- Perdemos: el bucle infinito (de la última volver a la primera) no es
+  natural con `scroll-snap` y se omite: las flechas se ocultan en los
+  extremos.
+- Las capturas son de los negocios de demostración (Fogón Andino,
+  Supermercado El Ahorro y Boutique Alameda), con datos ficticios, y se
+  sirven pre-optimizadas en WebP 1600×900 por el export estático (ADR-0001).

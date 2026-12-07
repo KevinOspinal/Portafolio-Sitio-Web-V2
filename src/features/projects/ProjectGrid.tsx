@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import type { Project } from "@/types";
+import type { Project, UiStrings } from "@/types";
 
 import { ProjectCard } from "./ProjectCard";
 
@@ -8,6 +8,7 @@ interface ProjectGridProps {
   projects: Project[];
   /** Etiqueta del visual generado ("esquema" / "schematic"). */
   schemaTag: string;
+  galleryStrings: UiStrings["projects"]["gallery"];
   /** Da el ancho completo al primer proyecto para crear jerarquía en la grilla. */
   emphasizeFirst?: boolean;
 }
@@ -15,6 +16,7 @@ interface ProjectGridProps {
 export function ProjectGrid({
   projects,
   schemaTag,
+  galleryStrings,
   emphasizeFirst = false,
 }: ProjectGridProps) {
   const hasLead = emphasizeFirst && projects.length > 0;
@@ -41,6 +43,7 @@ export function ProjectGrid({
             <ProjectCard
               project={project}
               schemaTag={schemaTag}
+              galleryStrings={galleryStrings}
               layout={isWide ? "wide" : "default"}
             />
           </Reveal>

@@ -33,6 +33,7 @@ export function Projects({ locale }: ProjectsProps) {
         <ProjectGrid
           projects={featured}
           schemaTag={ui.projects.schemaTag}
+          galleryStrings={ui.projects.gallery}
           emphasizeFirst
         />
       </div>
@@ -56,7 +57,11 @@ export function Projects({ locale }: ProjectsProps) {
           </span>
         </summary>
         <div className="mt-8">
-          <ProjectGrid projects={academic} schemaTag={ui.projects.schemaTag} />
+          <ProjectGrid
+            projects={academic}
+            schemaTag={ui.projects.schemaTag}
+            galleryStrings={ui.projects.gallery}
+          />
         </div>
       </details>
     </Section>

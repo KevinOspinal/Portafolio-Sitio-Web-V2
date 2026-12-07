@@ -34,6 +34,17 @@ export const ui: UiStrings = {
       "Una muestra de mi trabajo profesional actual, incluyendo este mismo portafolio.",
     academicTitle: "Proyectos académicos",
     schemaTag: "esquema",
+    gallery: {
+      carousel: "carrusel",
+      slide: "captura",
+      label: "Capturas de",
+      of: "de",
+      previous: "Captura anterior",
+      next: "Captura siguiente",
+      goTo: "Ir a la captura",
+      zoom: "Ampliar captura",
+      close: "Cerrar",
+    },
   },
   skills: {
     eyebrow: "Skills",

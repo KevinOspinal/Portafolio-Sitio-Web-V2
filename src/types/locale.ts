@@ -35,6 +35,21 @@ export interface UiStrings {
     description: string;
     academicTitle: string;
     schemaTag: string;
+    gallery: {
+      /** `aria-roledescription` del carrusel ("carrusel"). */
+      carousel: string;
+      /** `aria-roledescription` de cada diapositiva ("captura"). */
+      slide: string;
+      /** Prefijo del nombre accesible: "Capturas de" + título. */
+      label: string;
+      /** Separador de la posición: "3 de 7". */
+      of: string;
+      previous: string;
+      next: string;
+      goTo: string;
+      zoom: string;
+      close: string;
+    };
   };
   skills: {
     eyebrow: string;

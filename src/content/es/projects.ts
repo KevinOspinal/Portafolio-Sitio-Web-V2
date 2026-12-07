@@ -34,6 +34,237 @@ export const projects: Project[] = [
     category: "profesional",
   },
   {
+    id: "zenda",
+    title: "Zenda",
+    description:
+      "SaaS multi-negocio para restaurantes y cafeterías en Colombia que cubre todo el ciclo de venta: mesas, pedidos, comandas de cocina en tiempo real, caja con arqueo y pagos mixtos, domicilios con liquidación del domiciliario y reportes para el dueño, con seis roles y permisos por rol. Backend Express 5 con Prisma sobre PostgreSQL, que aísla cada negocio con Row-Level Security; sesión JWT con refresh token rotativo, validación con Zod y dinero en decimales exactos. Frontend Nuxt 4 pensado primero para el celular, con Nuxt UI y sincronizado por Socket.IO. Más de 580 pruebas automatizadas y un piloto desplegado en Seenode.",
+    role: "Full Stack Developer",
+    stack: [
+      "Nuxt 4",
+      "Vue 3",
+      "JavaScript",
+      "Nuxt UI",
+      "Tailwind CSS 4",
+      "Pinia",
+      "Socket.IO",
+      "Node.js",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Zod",
+      "JWT",
+      "Vitest",
+      "Docker",
+    ],
+    // Capturas de la app con Fogón Andino, el negocio de demostración: datos
+    // ficticios, nada de un cliente real.
+    screenshots: [
+      {
+        src: "/images/projects/zenda/ingreso.webp",
+        caption: "Ingreso al negocio",
+        alt: "Pantalla de ingreso de Zenda, con el panel de la marca que resume mesas, cocina, caja y domicilios, y el formulario de acceso del negocio",
+      },
+      {
+        src: "/images/projects/zenda/celular.webp",
+        caption: "Mesero y domiciliario desde el celular",
+        alt: "Tres pantallas de Zenda en el celular: el mapa de mesas con su estado, la toma de un pedido desde el menú y la entrega de un domicilio con la dirección, accesos a Google Maps y Waze y el valor a cobrar",
+      },
+      {
+        src: "/images/projects/zenda/cocina.webp",
+        caption: "Pantalla de cocina en tiempo real",
+        alt: "Pantalla de cocina en modo oscuro con las comandas en tres columnas, pendiente, preparando y listo, y el tiempo de espera de cada mesa",
+      },
+      {
+        src: "/images/projects/zenda/caja.webp",
+        caption: "Caja del turno con domicilios en curso",
+        alt: "Caja de Zenda con el turno abierto, accesos a venta de mostrador y nuevo domicilio, los totales del turno y los domicilios en curso con su domiciliario",
+      },
+      {
+        src: "/images/projects/zenda/cobro.webp",
+        caption: "Cobro con propina y pagos mixtos",
+        alt: "Diálogo de cobro de una mesa con la propina sugerida, los métodos de pago y los billetes rápidos para calcular el cambio",
+      },
+      {
+        src: "/images/projects/zenda/reportes.webp",
+        caption: "Reportes para el dueño",
+        alt: "Reportes del mes con ventas, número de ventas, ticket promedio y propinas, y gráficas de ventas por hora y por día",
+      },
+      {
+        src: "/images/projects/zenda/inventario.webp",
+        caption: "Inventario con alertas de existencias",
+        alt: "Inventario por categoría con las existencias de cada producto, alertas de stock bajo y acciones de compra, merma y ajuste",
+      },
+    ],
+    links: [
+      {
+        label: "Demo",
+        href: "https://zenda-2.seenode.app",
+        kind: "demo",
+      },
+    ],
+    sourceNote: "Código privado · producto comercial",
+    featured: true,
+    category: "profesional",
+  },
+  {
+    id: "superzenda",
+    title: "SuperZenda",
+    description:
+      "La versión de Zenda para supermercados y minimercados de varias cajas, sobre el mismo sistema multi-negocio: el tipo de negocio decide sus módulos, planes y marca, y el API rechaza las rutas del otro nicho. Caja rápida con lector de código de barras, venta por peso con etiquetas de balanza y autorizaciones con el PIN del supervisor; turno, retiros, egresos y arqueo por cada caja; compras a proveedores con costo, kardex, conteo desde el celular y margen por producto; puntos por compra, promociones que la caja aplica sola y etiquetas de góndola con EAN-13. Es una PWA que sigue vendiendo sin internet: el catálogo vive en IndexedDB con Dexie y las ventas guardadas se envían solas al volver la conexión, sin duplicarse gracias a claves de idempotencia.",
+    role: "Full Stack Developer",
+    // Stack curado: lo propio de SuperZenda (PWA sin conexión, Excel) sobre la
+    // base que comparte con Zenda.
+    stack: [
+      "Nuxt 4",
+      "Vue 3",
+      "JavaScript",
+      "Nuxt UI",
+      "Tailwind CSS 4",
+      "Pinia",
+      "PWA",
+      "Dexie",
+      "Node.js",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Zod",
+      "ExcelJS",
+      "Vitest",
+    ],
+    // Capturas con Supermercado El Ahorro, el negocio de demostración, tomadas
+    // con el API simulado de los manuales: datos ficticios.
+    screenshots: [
+      {
+        src: "/images/projects/superzenda/ingreso.webp",
+        caption: "Ingreso al supermercado",
+        alt: "Pantalla de ingreso de SuperZenda, con el panel de la marca para supermercados y minimercados y el formulario de acceso del negocio",
+      },
+      {
+        src: "/images/projects/superzenda/vender.webp",
+        caption: "Caja rápida: escanear y cobrar",
+        alt: "Pantalla Vender con los productos escaneados, uno vendido por peso, promociones aplicadas solas, el total en grande y las teclas rápidas",
+      },
+      {
+        src: "/images/projects/superzenda/cobro.webp",
+        caption: "Cobro en efectivo, tarjeta, transferencia o puntos",
+        alt: "Diálogo de cobro con los métodos de pago, incluido el pago con puntos, y los billetes rápidos para calcular el cambio",
+      },
+      {
+        src: "/images/projects/superzenda/cajas.webp",
+        caption: "Turno por caja con retiros y egresos",
+        alt: "Caja 1 con el turno abierto: accesos a vender, retiro, egreso y abrir el cajón, los totales del turno y lo cobrado con cada método",
+      },
+      {
+        src: "/images/projects/superzenda/reportes.webp",
+        caption: "Tablero del dueño con margen",
+        alt: "Reportes del día con ventas, número de ventas, ticket promedio, margen y anulaciones, y las gráficas de ventas por hora y métodos de pago",
+      },
+      {
+        src: "/images/projects/superzenda/compras.webp",
+        caption: "Compras a proveedores con costo",
+        alt: "Registro de una compra escaneando productos, con la cantidad, el costo unitario y la ganancia de cada uno, el proveedor y el pago a crédito",
+      },
+      {
+        src: "/images/projects/superzenda/etiquetas.webp",
+        caption: "Etiquetas de góndola con código de barras",
+        alt: "Pantalla de etiquetas con los productos agregados y la vista previa de una etiqueta de góndola con precio, promoción y código de barras",
+      },
+      {
+        src: "/images/projects/superzenda/sin-internet.webp",
+        caption: "La caja sigue vendiendo sin internet",
+        alt: "Pantalla Vender sin conexión, con el aviso de que las ventas se guardan en el equipo y se envían solas al volver el internet",
+      },
+    ],
+    // Sin demo propia todavía: el enlace de Zenda abre el ingreso de
+    // restaurantes.
+    links: [],
+    sourceNote: "Código privado · producto comercial",
+    featured: true,
+    category: "profesional",
+  },
+  {
+    id: "prendix",
+    title: "Prendix",
+    description:
+      "POS e inventario en la nube para tiendas de ropa en Colombia, vendido por suscripción a varias tiendas. Cada prenda se maneja por talla y color con su SKU y código de barras EAN-13, y se vende escaneando con la pistola o la cámara del celular, con pagos mixtos (efectivo, Nequi, Daviplata, tarjeta) y recibo impreso o por WhatsApp. Incluye caja que se cierra contando el efectivo, compras con kardex, etiquetas, cambios con aprobación de la dueña y reportes de utilidad y rotación por talla y color. Cada tienda queda aislada con Row-Level Security de PostgreSQL, y una consola de plataforma administra tiendas, planes y un modo soporte auditado.",
+    role: "Full Stack Developer",
+    // Stack curado: monorepo con Turborepo, esquemas Zod compartidos entre el
+    // API y la web, y pruebas e2e en escritorio y Android.
+    stack: [
+      "Nuxt 4",
+      "Vue 3",
+      "TypeScript",
+      "Nuxt UI",
+      "Tailwind CSS 4",
+      "Pinia",
+      "TanStack Query",
+      "PWA",
+      "NestJS",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Zod",
+      "Turborepo",
+      "Vitest",
+      "Playwright",
+      "Docker",
+    ],
+    // Capturas con Boutique Alameda, una tienda de demostración con datos
+    // ficticios cargada en una base aparte: no se muestra ningún cliente real.
+    screenshots: [
+      {
+        src: "/images/projects/prendix/inicio.webp",
+        caption: "Inicio de la tienda",
+        alt: "Inicio de Prendix para la dueña de Boutique Alameda, con las ventas de hoy, de la semana y del mes, el estado de la caja, la gráfica de los últimos 7 días y el valor del inventario",
+      },
+      {
+        src: "/images/projects/prendix/vender.webp",
+        caption: "Vender escaneando las prendas",
+        alt: "Pantalla Vender con tres prendas escaneadas en el carrito, cada una con su talla y color, el buscador por nombre o código, el botón para escanear con la cámara y el total",
+      },
+      {
+        src: "/images/projects/prendix/cobro.webp",
+        caption: "Cobro con pagos mixtos y vuelto",
+        alt: "Diálogo de cobro con los medios de pago efectivo, Nequi, Daviplata, transferencia y tarjeta, un pago en efectivo de 200.000 pesos y el vuelto calculado",
+      },
+      {
+        src: "/images/projects/prendix/celular.webp",
+        caption: "También en el celular",
+        alt: "Tres pantallas de Prendix en el celular: el inicio con las ventas, la venta con el carrito y la caja con los movimientos del turno",
+      },
+      {
+        src: "/images/projects/prendix/tallas-colores.webp",
+        caption: "Tallas y colores con código de barras",
+        alt: "Detalle de un jean con sus variantes por talla y color, cada una con su SKU, su código de barras, el precio, el costo y las unidades en stock",
+      },
+      {
+        src: "/images/projects/prendix/etiquetas.webp",
+        caption: "Etiquetas para imprimir",
+        alt: "Pantalla de etiquetas con tres prendas escaneadas, la cantidad de etiquetas de cada una y las opciones para imprimir una por unidad en stock",
+      },
+      {
+        src: "/images/projects/prendix/caja.webp",
+        caption: "Caja con base, ingresos y egresos",
+        alt: "Caja con el turno abierto por la cajera, la base, los ingresos y egresos del turno y la lista de movimientos de caja",
+      },
+      {
+        src: "/images/projects/prendix/reportes.webp",
+        caption: "Ventas y utilidad del mes",
+        alt: "Reporte de ventas y utilidad del mes con las ventas netas, los cambios, la utilidad bruta con su margen y el costo de lo vendido",
+      },
+      {
+        src: "/images/projects/prendix/plataforma.webp",
+        caption: "Consola de la plataforma",
+        alt: "Panel de plataforma con las tiendas que usan Prendix, su plan, sus usuarios y sus ventas del mes",
+      },
+    ],
+    links: [],
+    sourceNote: "Código privado · producto comercial",
+    featured: true,
+    category: "profesional",
+  },
+  {
     id: "dashboard-desperdicio",
     title: "Dashboard de Desperdicio",
     description:
@@ -62,49 +293,6 @@ export const projects: Project[] = [
     // expondría cifras de producción. La portada es una réplica esquemática en CSS
     // (ver ProjectVisual) que reproduce la composición sin los datos.
     links: [],
-    featured: true,
-    category: "profesional",
-  },
-  {
-    id: "zenda",
-    title: "Zenda",
-    description:
-      "SaaS multi-negocio para restaurantes y cafeterías en Colombia que cubre todo el ciclo de venta: mesas, pedidos, comandas de cocina en tiempo real, caja con arqueo y pagos mixtos, domicilios con liquidación del domiciliario y reportes para el dueño, con seis roles y permisos por rol. Backend Express 5 con Prisma sobre PostgreSQL, que aísla cada negocio con Row-Level Security; sesión JWT con refresh token rotativo, validación con Zod y dinero en decimales exactos. Frontend Nuxt 4 pensado primero para el celular, con Nuxt UI y sincronizado por Socket.IO. Más de 580 pruebas automatizadas y un piloto desplegado en Seenode.",
-    role: "Full Stack Developer",
-    stack: [
-      "Nuxt 4",
-      "Vue 3",
-      "JavaScript",
-      "Nuxt UI",
-      "Tailwind CSS 4",
-      "Pinia",
-      "Socket.IO",
-      "Node.js",
-      "Express 5",
-      "Prisma",
-      "PostgreSQL",
-      "Redis",
-      "Zod",
-      "JWT",
-      "Vitest",
-      "Docker",
-    ],
-    image: {
-      src: "/images/projects/zenda.jpg",
-      alt: "Pantalla de ingreso de Zenda, con el panel de la marca que resume mesas, cocina, caja y domicilios, y el formulario de acceso del negocio",
-    },
-    links: [
-      {
-        label: "Código fuente",
-        href: "https://github.com/KevinOspinal/Zenda",
-        kind: "github",
-      },
-      {
-        label: "Demo",
-        href: "https://zenda-2.seenode.app",
-        kind: "demo",
-      },
-    ],
     featured: true,
     category: "profesional",
   },

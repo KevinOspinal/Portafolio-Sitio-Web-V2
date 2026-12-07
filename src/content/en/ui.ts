@@ -34,6 +34,17 @@ export const ui: UiStrings = {
       "A sample of my current professional work, including this very portfolio.",
     academicTitle: "Academic projects",
     schemaTag: "schematic",
+    gallery: {
+      carousel: "carousel",
+      slide: "screenshot",
+      label: "Screenshots of",
+      of: "of",
+      previous: "Previous screenshot",
+      next: "Next screenshot",
+      goTo: "Go to screenshot",
+      zoom: "Enlarge screenshot",
+      close: "Close",
+    },
   },
   skills: {
     eyebrow: "Skills",

@@ -1,17 +1,20 @@
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText, Lock } from "lucide-react";
 import Image from "next/image";
 import { siGithub } from "simple-icons";
 
 import { Badge, BrandIcon } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import type { Project, ProjectLink } from "@/types";
+import type { Project, ProjectLink, UiStrings } from "@/types";
 
+import { ProjectCarousel } from "./ProjectCarousel";
 import { ProjectVisual } from "./ProjectVisual";
 
 interface ProjectCardProps {
   project: Project;
   /** Etiqueta del visual generado ("esquema" / "schematic"). */
   schemaTag: string;
+  /** Textos del carrusel, para los proyectos con capturas. */
+  galleryStrings: UiStrings["projects"]["gallery"];
   /**
    * "wide" ocupa dos columnas y coloca la portada al lado del texto. Se reserva
    * para el proyecto principal: sin un elemento dominante, la grilla se lee
@@ -43,9 +46,13 @@ function LinkIcon({ kind }: { kind: ProjectLink["kind"] }) {
 export function ProjectCard({
   project,
   schemaTag,
+  galleryStrings,
   layout = "default",
 }: ProjectCardProps) {
   const isWide = layout === "wide";
+  const sizes = isWide
+    ? "(min-width: 640px) 46vw, 100vw"
+    : "(min-width: 768px) 50vw, 100vw";
 
   return (
     <article
@@ -55,7 +62,18 @@ export function ProjectCard({
       )}
     >
       <div className={cn(isWide && "sm:w-[46%] sm:shrink-0")}>
-        {project.image ? (
+        {project.screenshots?.length ? (
+          <ProjectCarousel
+            title={project.title}
+            screenshots={project.screenshots}
+            strings={galleryStrings}
+            sizes={sizes}
+            className={cn(isWide && "sm:h-full")}
+            viewportClassName={cn(
+              isWide && "sm:aspect-auto sm:min-h-0 sm:flex-1",
+            )}
+          />
+        ) : project.image ? (
           <div
             className={cn(
               "relative aspect-video overflow-hidden",
@@ -69,11 +87,7 @@ export function ProjectCard({
               src={project.image.src}
               alt={project.image.alt}
               fill
-              sizes={
-                isWide
-                  ? "(min-width: 640px) 46vw, 100vw"
-                  : "(min-width: 768px) 50vw, 100vw"
-              }
+              sizes={sizes}
               className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
             />
           </div>
@@ -121,7 +135,7 @@ export function ProjectCard({
           ))}
         </div>
 
-        {project.links.length > 0 ? (
+        {project.links.length > 0 || project.sourceNote ? (
           // Con etiqueta visible, no solo el ícono: un reclutador no debería
           // tener que adivinar (ni hacer hover) para saber a dónde lleva cada enlace.
           <div className="border-border/70 flex flex-wrap items-center gap-2 border-t pt-4">
@@ -141,6 +155,14 @@ export function ProjectCard({
                 </a>
               );
             })}
+            {project.sourceNote ? (
+              // Sin borde de píldora, a propósito: no es un enlace y no debe
+              // parecer que se puede pulsar.
+              <p className="text-muted-foreground inline-flex items-center gap-1.5 px-1 py-1.5 text-xs">
+                <Lock className="size-3.5 shrink-0" aria-hidden="true" />
+                {project.sourceNote}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </div>
