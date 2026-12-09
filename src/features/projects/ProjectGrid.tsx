@@ -26,7 +26,9 @@ export function ProjectGrid({
   const widenLast = (projects.length - (hasLead ? 1 : 0)) % 2 === 1;
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2">
+    // `grid-cols-1` (minmax(0, 1fr)) y no la columna implícita: esa crece
+    // hasta el ancho mínimo del contenido y saca las tarjetas de la pantalla.
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
       {projects.map((project, index) => {
         const isWide =
           (hasLead && index === 0) ||

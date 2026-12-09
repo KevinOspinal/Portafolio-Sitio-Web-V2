@@ -233,7 +233,10 @@ export function ProjectCarousel({
         </span>
         <p
           aria-live="polite"
-          className="text-muted-foreground min-w-0 flex-1 truncate text-xs"
+          // `contain-inline-size`: sin él, el rótulo completo (en una sola
+          // línea por `truncate`) cuenta como ancho mínimo del carrusel y
+          // ensancha la tarjeta y la columna en pantallas angostas.
+          className="text-muted-foreground min-w-0 flex-1 truncate text-xs contain-inline-size"
         >
           {current.caption}
         </p>

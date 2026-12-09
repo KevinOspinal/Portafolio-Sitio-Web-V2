@@ -70,7 +70,9 @@ export function Navbar({ locale }: NavbarProps) {
           <ThemeToggle label={ui.nav.toggleTheme} />
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Separación más corta bajo 360 px: con `gap-2`, logo e íconos
+            sumaban 3 px más que una pantalla de 320 px. */}
+        <div className="flex items-center gap-1 min-[22.5rem]:gap-2 lg:hidden">
           <LanguageToggle locale={locale} label={ui.nav.languageLabel} />
           <ThemeToggle label={ui.nav.toggleTheme} />
           <button
