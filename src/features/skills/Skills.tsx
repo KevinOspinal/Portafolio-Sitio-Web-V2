@@ -9,6 +9,7 @@ const CATEGORY_ORDER: SkillCategory[] = [
   "Backend",
   "Bases de datos",
   "DevOps",
+  "Testing & calidad",
   "Validación & Compliance",
   "Metodologías",
 ];

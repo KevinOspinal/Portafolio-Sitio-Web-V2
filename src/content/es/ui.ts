@@ -16,11 +16,13 @@ export const ui: UiStrings = {
     downloadCv: "Descargar CV",
     statYears: "años de experiencia",
     statCompanies: "empresas",
+    statProjects: "proyectos",
     statTechnologies: "tecnologías",
   },
   about: {
     eyebrow: "Sobre mí",
     title: "Conóceme mejor",
+    focusTitle: "Lo que hago",
   },
   experience: {
     eyebrow: "Experiencia",
@@ -31,7 +33,7 @@ export const ui: UiStrings = {
     eyebrow: "Proyectos",
     title: "Proyectos destacados",
     description:
-      "Una muestra de mi trabajo profesional actual, incluyendo este mismo portafolio.",
+      "Productos propios, sistemas de planta y trabajo para clientes y equipos. Recorre las capturas con las flechas y tócalas para ampliarlas.",
     academicTitle: "Proyectos académicos",
     schemaTag: "esquema",
     gallery: {
@@ -54,6 +56,7 @@ export const ui: UiStrings = {
       Backend: "Backend",
       "Bases de datos": "Bases de datos",
       DevOps: "DevOps",
+      "Testing & calidad": "Testing & calidad",
       "Validación & Compliance": "Validación & Compliance",
       Metodologías: "Metodologías",
     },

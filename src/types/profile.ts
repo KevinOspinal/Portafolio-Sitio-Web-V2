@@ -6,12 +6,21 @@ export interface SocialLink {
   href: string;
 }
 
+/** Una línea de trabajo, con la evidencia que la respalda en el texto. */
+export interface FocusArea {
+  icon: "Store" | "Factory" | "ShieldCheck" | "FlaskConical";
+  title: string;
+  text: string;
+}
+
 export interface Profile {
   name: string;
   role: string;
   tagline: string;
   /** Un string por párrafo, para la sección "Sobre mí". */
   summary: string[];
+  /** Tarjetas "Lo que hago", bajo el texto de "Sobre mí". */
+  focus: FocusArea[];
   location: string;
   /**
    * Estado laboral que se muestra en el hero. Omitir el campo oculta el

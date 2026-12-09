@@ -1,6 +1,10 @@
+import { Factory, FlaskConical, ShieldCheck, Store } from "lucide-react";
+
 import { Reveal, Section, SectionTitle } from "@/components/ui";
 import { getContent } from "@/content";
 import type { Locale } from "@/types";
+
+const FOCUS_ICONS = { Store, Factory, ShieldCheck, FlaskConical } as const;
 
 interface AboutProps {
   locale: Locale;
@@ -40,6 +44,29 @@ export function About({ locale }: AboutProps) {
               </p>
             ))}
           </div>
+
+          <h3 className="text-foreground mt-12 text-lg font-semibold tracking-tight">
+            {ui.about.focusTitle}
+          </h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {profile.focus.map((area) => {
+              const Icon = FOCUS_ICONS[area.icon];
+              return (
+                <li
+                  key={area.title}
+                  className="border-border bg-card rounded-2xl border p-5"
+                >
+                  <Icon className="text-accent size-5" aria-hidden="true" />
+                  <h4 className="text-foreground mt-3 font-semibold">
+                    {area.title}
+                  </h4>
+                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                    {area.text}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         </Reveal>
       </div>
     </Section>

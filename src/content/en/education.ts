@@ -11,7 +11,7 @@ export const education: EducationItem[] = [
   {
     id: "diplomado-programacion-basica",
     title: "Diploma in Basic Programming",
-    institution: "Universidad de Caldas · Misión TIC 2022",
+    institution: "Universidad de Caldas · Misión TIC 2022 · 200 h",
     period: "Mar 2022 - Apr 2022",
     type: "diplomado",
     image: {
@@ -22,7 +22,7 @@ export const education: EducationItem[] = [
   {
     id: "diplomado-fundamentos-programacion",
     title: "Diploma in Programming Fundamentals",
-    institution: "Universidad de Caldas · Misión TIC 2022",
+    institution: "Universidad de Caldas · Misión TIC 2022 · 200 h",
     period: "Jan 2022 - Apr 2022",
     type: "diplomado",
     image: {
@@ -33,7 +33,7 @@ export const education: EducationItem[] = [
   {
     id: "diplomado-aplicaciones-web",
     title: "Diploma in Web Applications",
-    institution: "Universidad de Caldas · Misión TIC 2022",
+    institution: "Universidad de Caldas · Misión TIC 2022 · 800 h",
     period: "Aug 2022 - Dec 2022",
     type: "diplomado",
     image: {
@@ -44,7 +44,7 @@ export const education: EducationItem[] = [
   {
     id: "diplomado-desarrollo-software",
     title: "Diploma in Software Development",
-    institution: "Universidad de Caldas · Misión TIC 2022",
+    institution: "Universidad de Caldas · Misión TIC 2022 · 200 h",
     period: "Jun 2022 - Oct 2022",
     type: "diplomado",
     image: {

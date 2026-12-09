@@ -3,6 +3,7 @@ export type SkillCategory =
   | "Backend"
   | "Bases de datos"
   | "DevOps"
+  | "Testing & calidad"
   | "Validación & Compliance"
   | "Metodologías";
 
@@ -26,7 +27,9 @@ export interface GenericIconData {
     | "Users"
     | "GitBranch"
     | "Boxes"
-    | "Cloud";
+    | "Cloud"
+    | "Database"
+    | "MonitorCheck";
 }
 
 export type SkillIcon = BrandIconData | GenericIconData;

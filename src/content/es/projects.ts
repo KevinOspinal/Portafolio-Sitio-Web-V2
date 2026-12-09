@@ -300,28 +300,69 @@ export const projects: Project[] = [
     id: "billetera",
     title: "Lúmina Finance",
     description:
-      "Plataforma web de billetera digital, full-stack sobre el App Router de Next.js: autenticación propia con contraseñas hasheadas y sesión JWT en cookie, rutas protegidas por middleware y una API de route handlers sobre PostgreSQL con transacciones SQL. Cubre cuentas y transferencias, movimientos con filtros y paginación, presupuestos y reportes, con un panel cuyas gráficas están construidas a mano en SVG, sin librería de charts.",
+      "App de finanzas personales para ver con claridad a dónde va el dinero: cuentas, efectivo, tarjetas y préstamos en pesos, dólares o euros, presupuestos mensuales que avisan antes de pasarse y reportes que comparan periodos. El saldo nunca se guarda: se calcula desde los movimientos, y cada uno conserva su tasa de cambio para que los reportes viejos no cambien. Full-stack con Server Actions de Next.js y SQL directo sobre PostgreSQL, donde llaves compuestas impiden usar datos de otra persona. Sesiones propias guardadas en la base, límite de intentos de ingreso, gráficas SVG hechas a mano y pruebas contra una base real en cada push.",
     role: "Full Stack Developer",
     stack: [
       "Next.js 16",
       "React 19",
+      "TypeScript",
       "Tailwind CSS 4",
       "PostgreSQL",
       "SQL",
-      "JWT",
+      "Zod",
       "bcrypt",
+      "Vitest",
+      "Docker",
+      "GitHub Actions",
     ],
-    image: {
-      src: "/images/projects/billetera.jpg",
-      alt: "Panel de Lúmina Finance con saldo disponible, gráfico de ingresos vs. gastos y desglose de gastos por categoría",
-    },
-    // Apunta a la rama, no a `main`: en main solo está el scaffold inicial de
-    // create-next-app. Cuando `stag-creado-backend` se integre a main, este href
-    // vuelve a ser la raíz del repo.
+    // Capturas con Ana Ruiz, la cuenta de demostración de `scripts/seed.mjs`:
+    // datos ficticios.
+    screenshots: [
+      {
+        src: "/images/projects/lumina/panel.webp",
+        caption: "Panel con saldo, ingresos y gastos",
+        alt: "Panel de Lúmina con el saldo disponible, los ingresos y gastos del mes, el aviso de un presupuesto excedido, la gráfica de ingresos y gastos y el desglose por categoría",
+      },
+      {
+        src: "/images/projects/lumina/registrar.webp",
+        caption: "Registrar un gasto en segundos",
+        alt: "Ventana para registrar un movimiento con el monto, las categorías con su ícono, la cuenta, la fecha y el concepto",
+      },
+      {
+        src: "/images/projects/lumina/movimientos.webp",
+        caption: "Movimientos con filtros",
+        alt: "Lista de transacciones con filtros por concepto, tipo, categoría, cuenta y fechas, y los totales de ingresos y gastos",
+      },
+      {
+        src: "/images/projects/lumina/cuentas.webp",
+        caption: "Cuentas, tarjetas y deudas",
+        alt: "Cuentas con el saldo disponible, las deudas y el patrimonio, y una tarjeta para la cuenta bancaria, el efectivo, la tarjeta de crédito y el ahorro",
+      },
+      {
+        src: "/images/projects/lumina/presupuestos.webp",
+        caption: "Presupuestos mensuales",
+        alt: "Presupuestos del mes con el límite total, lo gastado y lo disponible, y el avance de cada categoría, una de ellas excedida",
+      },
+      {
+        src: "/images/projects/lumina/reportes.webp",
+        caption: "Reportes por periodo",
+        alt: "Reporte de noviembre con ingresos, gastos, ahorro neto y cobertura, la gráfica de ingresos y gastos y la distribución por categoría",
+      },
+      {
+        src: "/images/projects/lumina/celular.webp",
+        caption: "También en el celular",
+        alt: "Tres pantallas de Lúmina en el celular: el panel, las cuentas y los presupuestos",
+      },
+      {
+        src: "/images/projects/lumina/modo-oscuro.webp",
+        caption: "Modo oscuro",
+        alt: "Panel de Lúmina en modo oscuro, con el saldo, las gráficas y el desglose de gastos",
+      },
+    ],
     links: [
       {
         label: "Código fuente",
-        href: "https://github.com/KevinOspinal/billetera/tree/stag-creado-backend",
+        href: "https://github.com/KevinOspinal/billetera",
         kind: "github",
       },
     ],

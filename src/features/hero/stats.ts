@@ -16,11 +16,11 @@ function yearsSince(start: string): number {
 }
 
 /**
- * Los tres datos que un reclutador busca en los primeros 5 segundos.
+ * Los datos que un reclutador busca en los primeros 5 segundos.
  * Se derivan del contenido, no se escriben a mano: no se desactualizan.
  */
 export function getHeroStats(locale: Locale): HeroStat[] {
-  const { experience, profile, skills, ui } = getContent(locale);
+  const { experience, profile, projects, skills, ui } = getContent(locale);
   const companies = new Set(experience.map((item) => item.company));
 
   // Sin `careerStart` explícito, cae al primer rol registrado.
@@ -31,6 +31,10 @@ export function getHeroStats(locale: Locale): HeroStat[] {
   return [
     { value: `${start ? yearsSince(start) : 0}+`, label: ui.hero.statYears },
     { value: String(companies.size), label: ui.hero.statCompanies },
+    {
+      value: String(projects.filter((project) => !project.hidden).length),
+      label: ui.hero.statProjects,
+    },
     { value: String(skills.length), label: ui.hero.statTechnologies },
   ];
 }

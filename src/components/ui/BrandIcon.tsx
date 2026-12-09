@@ -2,7 +2,9 @@ import {
   Boxes,
   ClipboardCheck,
   Cloud,
+  Database,
   GitBranch,
+  MonitorCheck,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -16,6 +18,8 @@ const genericIcons = {
   GitBranch,
   Boxes,
   Cloud,
+  Database,
+  MonitorCheck,
 } as const;
 
 interface BrandIconProps {

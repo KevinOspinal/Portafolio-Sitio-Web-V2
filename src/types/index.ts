@@ -11,7 +11,7 @@ export type {
   ProjectLinkKind,
   ProjectScreenshot,
 } from "./project";
-export type { Profile, SocialLink, SocialPlatform } from "./profile";
+export type { FocusArea, Profile, SocialLink, SocialPlatform } from "./profile";
 export type {
   BrandIconData,
   GenericIconData,

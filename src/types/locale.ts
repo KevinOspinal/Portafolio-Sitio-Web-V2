@@ -25,9 +25,10 @@ export interface UiStrings {
     downloadCv: string;
     statYears: string;
     statCompanies: string;
+    statProjects: string;
     statTechnologies: string;
   };
-  about: { eyebrow: string; title: string };
+  about: { eyebrow: string; title: string; focusTitle: string };
   experience: { eyebrow: string; title: string; current: string };
   projects: {
     eyebrow: string;

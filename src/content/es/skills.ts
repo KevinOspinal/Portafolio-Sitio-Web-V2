@@ -1,12 +1,19 @@
 import {
+  siAngular,
+  siApacheecharts,
   siBootstrap,
   siChartdotjs,
   siCss,
+  siDirectus,
   siDocker,
+  siDotnet,
+  siDrizzle,
+  siEslint,
   siFigma,
   siFramer,
   siGit,
   siGithub,
+  siGithubactions,
   siGsap,
   siHtml5,
   siJavascript,
@@ -14,6 +21,7 @@ import {
   siLinux,
   siMariadb,
   siMysql,
+  siNestjs,
   siNextdotjs,
   siNginx,
   siNodedotjs,
@@ -21,8 +29,11 @@ import {
   siOpenjdk,
   siPandas,
   siPinia,
+  siPnpm,
   siPostgresql,
+  siPrettier,
   siPrisma,
+  siPwa,
   siPython,
   siReact,
   siReacthookform,
@@ -32,8 +43,12 @@ import {
   siSocketdotio,
   siSqlalchemy,
   siSupabase,
+  siSwagger,
   siTailwindcss,
+  siTestinglibrary,
+  siTurborepo,
   siTypescript,
+  siVercel,
   siVite,
   siVitest,
   siVuedotjs,
@@ -68,7 +83,8 @@ export const skills: Skill[] = [
   { name: "React", category: "Frontend", icon: brandIcon(siReact) },
   { name: "Next.js", category: "Frontend", icon: brandIcon(siNextdotjs) },
   {
-    name: "React Query",
+    // La misma librería en sus dos versiones: React Query y Vue Query.
+    name: "TanStack Query",
     category: "Frontend",
     icon: brandIcon(siReactquery),
   },
@@ -82,7 +98,9 @@ export const skills: Skill[] = [
     category: "Frontend",
     icon: brandIcon(siReacthookform),
   },
+  { name: "Angular", category: "Frontend", icon: brandIcon(siAngular) },
   { name: "Vite", category: "Frontend", icon: brandIcon(siVite) },
+  { name: "PWA", category: "Frontend", icon: brandIcon(siPwa) },
   { name: "HTML5", category: "Frontend", icon: brandIcon(siHtml5) },
   { name: "CSS3", category: "Frontend", icon: brandIcon(siCss) },
   {
@@ -92,6 +110,11 @@ export const skills: Skill[] = [
   },
   { name: "Bootstrap", category: "Frontend", icon: brandIcon(siBootstrap) },
   { name: "Chart.js", category: "Frontend", icon: brandIcon(siChartdotjs) },
+  {
+    name: "Apache ECharts",
+    category: "Frontend",
+    icon: brandIcon(siApacheecharts),
+  },
   // Framer Motion no tiene logo propio en simple-icons: usa el de Framer, su creador.
   { name: "Framer Motion", category: "Frontend", icon: brandIcon(siFramer) },
   { name: "GSAP", category: "Frontend", icon: brandIcon(siGsap) },
@@ -103,18 +126,27 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: brandIcon(siNodedotjs),
   },
+  { name: "NestJS", category: "Backend", icon: brandIcon(siNestjs) },
   { name: "Python (Flask)", category: "Backend", icon: brandIcon(siPython) },
   {
     name: "Java (JSP/Servlets)",
     category: "Backend",
     icon: brandIcon(siOpenjdk),
   },
+  { name: "C# / .NET", category: "Backend", icon: brandIcon(siDotnet) },
   { name: "Socket.IO", category: "Backend", icon: brandIcon(siSocketdotio) },
   { name: "Prisma", category: "Backend", icon: brandIcon(siPrisma) },
+  { name: "Drizzle ORM", category: "Backend", icon: brandIcon(siDrizzle) },
   { name: "SQLAlchemy", category: "Backend", icon: brandIcon(siSqlalchemy) },
   { name: "pandas", category: "Backend", icon: brandIcon(siPandas) },
   { name: "Zod", category: "Backend", icon: brandIcon(siZod) },
   { name: "JWT", category: "Backend", icon: brandIcon(siJsonwebtokens) },
+  {
+    name: "Swagger / OpenAPI",
+    category: "Backend",
+    icon: brandIcon(siSwagger),
+  },
+  { name: "Directus", category: "Backend", icon: brandIcon(siDirectus) },
   {
     name: "Microservicios",
     category: "Backend",
@@ -135,16 +167,48 @@ export const skills: Skill[] = [
     category: "Bases de datos",
     icon: brandIcon(siSupabase),
   },
+  {
+    name: "IndexedDB (Dexie)",
+    category: "Bases de datos",
+    icon: { kind: "generic", name: "Database" },
+  },
 
   // DevOps
   { name: "Docker", category: "DevOps", icon: brandIcon(siDocker) },
   { name: "Git", category: "DevOps", icon: brandIcon(siGit) },
   { name: "GitHub", category: "DevOps", icon: brandIcon(siGithub) },
+  {
+    name: "GitHub Actions",
+    category: "DevOps",
+    icon: brandIcon(siGithubactions),
+  },
   { name: "Linux", category: "DevOps", icon: brandIcon(siLinux) },
   { name: "Nginx", category: "DevOps", icon: brandIcon(siNginx) },
   // simple-icons retiró el logo de AWS por temas de marca: se usa uno genérico.
   { name: "AWS", category: "DevOps", icon: { kind: "generic", name: "Cloud" } },
-  { name: "Vitest", category: "DevOps", icon: brandIcon(siVitest) },
+  { name: "Vercel", category: "DevOps", icon: brandIcon(siVercel) },
+  { name: "Turborepo", category: "DevOps", icon: brandIcon(siTurborepo) },
+  { name: "pnpm", category: "DevOps", icon: brandIcon(siPnpm) },
+
+  // Testing & calidad
+  { name: "Vitest", category: "Testing & calidad", icon: brandIcon(siVitest) },
+  // simple-icons retiró el logo de Playwright: se usa uno genérico.
+  {
+    name: "Playwright",
+    category: "Testing & calidad",
+    icon: { kind: "generic", name: "MonitorCheck" },
+  },
+  {
+    name: "Testing Library",
+    category: "Testing & calidad",
+    icon: brandIcon(siTestinglibrary),
+  },
+  { name: "ESLint", category: "Testing & calidad", icon: brandIcon(siEslint) },
+  {
+    name: "Prettier",
+    category: "Testing & calidad",
+    icon: brandIcon(siPrettier),
+  },
 
   // Validación & Compliance
   {

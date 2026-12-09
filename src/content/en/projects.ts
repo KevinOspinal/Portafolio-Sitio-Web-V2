@@ -290,28 +290,67 @@ export const projects: Project[] = [
     id: "billetera",
     title: "Lúmina Finance",
     description:
-      "Full-stack digital wallet web platform built on the Next.js App Router: custom authentication with hashed passwords and a JWT session cookie, middleware-protected routes, and a route-handler API over PostgreSQL with SQL transactions. It covers accounts and transfers, transactions with filters and pagination, budgets and reports, with a dashboard whose charts are hand-built in SVG — no chart library.",
+      "Personal finance app that shows clearly where your money goes: bank accounts, cash, credit cards and loans in Colombian pesos, dollars or euros, monthly budgets that warn you before you overspend, and reports that compare periods. Balances are never stored: they are computed from the transactions, and each one keeps its exchange rate so past reports never change. Full-stack with Next.js Server Actions and plain SQL on PostgreSQL, where composite keys prevent using another person's data. Custom sessions stored in the database, login attempt limits, hand-built SVG charts and tests against a real database on every push.",
     role: "Full Stack Developer",
     stack: [
       "Next.js 16",
       "React 19",
+      "TypeScript",
       "Tailwind CSS 4",
       "PostgreSQL",
       "SQL",
-      "JWT",
+      "Zod",
       "bcrypt",
+      "Vitest",
+      "Docker",
+      "GitHub Actions",
     ],
-    image: {
-      src: "/images/projects/billetera.jpg",
-      alt: "Lúmina Finance dashboard showing available balance, an income vs. expenses chart and a breakdown of expenses by category",
-    },
-    // Points at the branch, not `main`: main only holds the initial
-    // create-next-app scaffold. Once `stag-creado-backend` lands on main, this
-    // href goes back to the repository root.
+    screenshots: [
+      {
+        src: "/images/projects/lumina/panel.webp",
+        caption: "Dashboard with balance, income and expenses",
+        alt: "Lúmina dashboard with the available balance, the month's income and expenses, an exceeded-budget notice, the income and expense chart and the breakdown by category",
+      },
+      {
+        src: "/images/projects/lumina/registrar.webp",
+        caption: "Logging an expense in seconds",
+        alt: "Dialog to log a transaction with the amount, categories with icons, the account, the date and a description",
+      },
+      {
+        src: "/images/projects/lumina/movimientos.webp",
+        caption: "Transactions with filters",
+        alt: "Transaction list with filters by description, type, category, account and dates, plus income and expense totals",
+      },
+      {
+        src: "/images/projects/lumina/cuentas.webp",
+        caption: "Accounts, cards and debts",
+        alt: "Accounts with the available balance, debts and net worth, and a card each for the bank account, cash, credit card and savings",
+      },
+      {
+        src: "/images/projects/lumina/presupuestos.webp",
+        caption: "Monthly budgets",
+        alt: "This month's budgets with the total limit, spent and available amounts, and each category's progress, one of them exceeded",
+      },
+      {
+        src: "/images/projects/lumina/reportes.webp",
+        caption: "Reports by period",
+        alt: "November report with income, expenses, net savings and coverage, the income and expense chart and the breakdown by category",
+      },
+      {
+        src: "/images/projects/lumina/celular.webp",
+        caption: "Also on the phone",
+        alt: "Three Lúmina screens on a phone: the dashboard, the accounts and the budgets",
+      },
+      {
+        src: "/images/projects/lumina/modo-oscuro.webp",
+        caption: "Dark mode",
+        alt: "Lúmina dashboard in dark mode, with the balance, the charts and the expense breakdown",
+      },
+    ],
     links: [
       {
         label: "Source code",
-        href: "https://github.com/KevinOspinal/billetera/tree/stag-creado-backend",
+        href: "https://github.com/KevinOspinal/billetera",
         kind: "github",
       },
     ],
